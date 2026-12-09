@@ -3,8 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ukjente Fortider</title>
-<style>html,body{margin:0;width:100%;min-height:100%;background:#fff}</style>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Art Therapy. Original clay sculpture and 3D scan documentation by Anton Benois.">
+<title>Art Therapy | Anton Benois</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;min-height:100%;background:white}
+main{width:100%}
+.strip{display:flex;flex-wrap:nowrap;width:100%;margin:0;padding:0;gap:0}
+.strip img{display:block;width:0;min-width:0;height:auto;margin:0;padding:0;border:0;object-fit:contain}
+</style>
 </head>
-<body></body>
+<body>
+<main id="gallery" aria-label="Art Therapy clay sculpture and 3D scan photographs"></main>
+<script>
+const images=[{"src":"images/clay-09.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-01.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-02.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-03.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-04.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-05.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-06.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-07.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-08.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-10.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-11.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-12.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-13.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-14.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-15.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-16.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-17.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-18.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-19.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-20.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-21.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-22.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-23.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-24.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-25.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-26.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-27.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-28.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-29.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-30.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-31.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-32.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-33.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-34.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-35.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-36.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-37.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-38.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-39.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-40.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-41.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-42.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-43.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-44.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-45.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-46.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-47.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-48.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-49.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-50.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-51.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-52.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-53.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-54.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-55.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-56.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-57.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-58.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-59.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-60.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-61.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-62.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-63.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-64.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-65.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-66.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/clay-67.jpg","w":1200,"h":1600,"group":"clay"},{"src":"images/scan-01.jpg","w":1222,"h":1382,"group":"scan"},{"src":"images/scan-02.jpg","w":1138,"h":1314,"group":"scan"},{"src":"images/scan-03.jpg","w":1148,"h":1330,"group":"scan"},{"src":"images/scan-04.jpg","w":1234,"h":1362,"group":"scan"},{"src":"images/scan-05.jpg","w":1232,"h":1380,"group":"scan"},{"src":"images/scan-06.jpg","w":1078,"h":1032,"group":"scan"},{"src":"images/scan-07.jpg","w":1002,"h":1218,"group":"scan"},{"src":"images/scan-08.jpg","w":1028,"h":1062,"group":"scan"},{"src":"images/scan-09.jpg","w":1018,"h":1314,"group":"scan"},{"src":"images/scan-10.jpg","w":1190,"h":1296,"group":"scan"}];
+const gallery=document.getElementById('gallery');
+let currentColumns=null;
+function render(){
+ const columns=window.innerWidth<650?2:3;
+ if(columns===currentColumns)return;
+ currentColumns=columns;
+ gallery.replaceChildren();
+ for(const type of ['clay','scan']){
+  const group=images.filter(item=>item.group===type);
+  const remainder=group.length%columns;
+  const firstSize=remainder?columns+remainder:columns;
+  let offset=0;
+  while(offset<group.length){
+   const size=offset===0?firstSize:columns;
+   const batch=group.slice(offset,offset+size);
+   const row=document.createElement('div'); row.className='strip';
+   for(const item of batch){
+    const img=document.createElement('img');
+    img.src=item.src;img.width=item.w;img.height=item.h;
+    img.alt=item.group==='clay'?'Original small clay sculpture on a paper plate':'3D scan of the clay sculpture';
+    img.loading=offset===0&&type==='clay'?'eager':'lazy';
+    img.decoding='async';
+    img.style.flex=String(item.w/item.h)+' 1 0px';
+    row.append(img);
+   }
+   gallery.append(row);
+   offset+=batch.length;
+  }
+ }
+}
+render();
+window.addEventListener('resize',render,{passive:true});
+</script>
+</body>
 </html>
