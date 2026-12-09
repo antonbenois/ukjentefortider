@@ -1,3 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Therapy</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: white; }
+main { width: 100%; }
+.strip { display: flex; width: 100%; gap: 0; margin: 0; padding: 0; }
+.strip img {
+  display: block;
+  width: 0;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+}
+</style>
+</head>
+<body>
+<main id="gallery"></main>
+
 <script>
 const clay = [9, ...Array.from({length: 64}, (_, i) => i + 1).filter(i => i !== 9)];
 const scans = Array.from({length: 10}, (_, i) => i + 1);
@@ -64,3 +88,5 @@ function render() {
 render();
 window.addEventListener('resize', render, { passive: true });
 </script>
+  </body>
+</html>
