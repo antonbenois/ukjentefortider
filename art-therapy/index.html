@@ -1,51 +1,66 @@
-
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Art Therapy | Anton Benois</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:white;width:100%}
-main{width:100%;margin:0;padding:0}
-.strip{display:flex;width:100%;margin:0;padding:0;gap:0}
-.strip img{display:block;min-width:0;width:0;height:auto;object-fit:contain;margin:0;padding:0;border:0}
-</style>
-</head>
-<body>
-<main id="gallery" aria-label="Art Therapy photographic documentation"></main>
 <script>
-const clay=[9,...Array.from({length:67},(_,i)=>i+1).filter(i=>i!==9)];
-const scanSizes=[[1222,1382],[1138,1314],[1148,1330],[1234,1362],[1232,1380],[1078,1032],[1002,1218],[1028,1062],[1018,1314],[1190,1296]];
-const gallery=document.getElementById('gallery');
-let activeColumns=0;
-function render(){
- const columns=innerWidth<650?2:3;
- if(columns===activeColumns)return;
- activeColumns=columns;
- gallery.replaceChildren();
- for(const [type,ids] of [['clay',clay],['scan',Array.from({length:10},(_,i)=>i+1)]]){
-  const firstSize=columns+(ids.length%columns);
-  for(let i=0;i<ids.length;){
-   const batch=ids.slice(i,i+(i===0?firstSize:columns));
-   const strip=document.createElement('div');strip.className='strip';
-   for(const num of batch){
-    const img=document.createElement('img');
-    img.src=`images/${type}-${String(num).padStart(2,'0')}.jpg`;
-    img.alt=type==='clay'?'Clay sculpture on paper plate':'3D scan of clay sculpture';
-    img.loading=(i===0&&type==='clay')?'eager':'lazy';
-    img.decoding='async';
-    const ratio=type==='clay'?3/4:scanSizes[num-1][0]/scanSizes[num-1][1];
-    img.style.flex=`${ratio} 1 0px`;
-    strip.appendChild(img);
-   }
-   gallery.appendChild(strip);i+=batch.length;
+const clay = [9, ...Array.from({length: 64}, (_, i) => i + 1).filter(i => i !== 9)];
+const scans = Array.from({length: 10}, (_, i) => i + 1);
+
+const scanSizes = [
+  [1222,1382],[1138,1314],[1148,1330],[1234,1362],[1232,1380],
+  [1078,1032],[1002,1218],[1028,1062],[1018,1314],[1190,1296]
+];
+
+const gallery = document.getElementById('gallery');
+let activeColumns = 0;
+
+function render() {
+  const columns = window.innerWidth < 650 ? 2 : 3;
+  if (columns === activeColumns) return;
+  activeColumns = columns;
+  gallery.replaceChildren();
+
+  // CLAY PHOTOS: always 4 across on desktop, 2 across on narrow screens
+  const clayPerRow = window.innerWidth < 650 ? 2 : 4;
+
+  for (let i = 0; i < clay.length; i += clayPerRow) {
+    const batch = clay.slice(i, i + clayPerRow);
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+
+    for (const num of batch) {
+      const img = document.createElement('img');
+      img.src = `images/clay-${String(num).padStart(2, '0')}.jpg`;
+      img.alt = 'Clay sculpture on paper plate';
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.style.flex = `1 1 ${100 / clayPerRow}%`;
+      strip.appendChild(img);
+    }
+
+    gallery.appendChild(strip);
   }
- }
+
+  // 3D SCANS: leave the existing look alone
+  const firstSize = columns + (scans.length % columns);
+
+  for (let i = 0; i < scans.length;) {
+    const batch = scans.slice(i, i + (i === 0 ? firstSize : columns));
+    const strip = document.createElement('div');
+    strip.className = 'strip';
+
+    for (const num of batch) {
+      const img = document.createElement('img');
+      img.src = `images/scan-${String(num).padStart(2, '0')}.jpg`;
+      img.alt = '3D scan of clay sculpture';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const ratio = scanSizes[num - 1][0] / scanSizes[num - 1][1];
+      img.style.flex = `${ratio} 1 0px`;
+      strip.appendChild(img);
+    }
+
+    gallery.appendChild(strip);
+    i += batch.length;
+  }
 }
+
 render();
-addEventListener('resize',render,{passive:true});
+window.addEventListener('resize', render, { passive: true });
 </script>
-</body>
-</html>
